@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alltabteam.github.io/webcolorchanger/sitemap.xml
