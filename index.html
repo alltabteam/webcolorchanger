@@ -3,70 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WebColorChanger — Per-Site Colors & Night Mode</title>
-<meta name="description" content="Change colors per tag, apply night mode, adjust font size and save themes and profiles for every site.">
+<title>WebColorChanger: Per-Site Colors and Night Mode</title>
+<meta name="description" content="Change colors per tag, apply warm night mode, adjust font size and save themes and profiles for every site.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF8FF">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131219">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <style>
-  :root{--md-primary:#505AC8;--md-on-primary:#FFFFFF;--md-primary-container:#E1E0FF;--md-on-primary-container:#1A1B6B;--md-secondary-container:#E2E2F5;--md-on-secondary-container:#171A2E;--md-tertiary-container:#FBD8FF;--md-on-tertiary-container:#3E004F;--md-surface:#FBF8FF;--md-surface-container:#F1EEFA;--md-surface-container-high:#E5E1F2;--md-on-surface:#1A1B22;--md-on-surface-variant:#454753;--md-outline:#757682;--md-outline-variant:#C5C6D2}
-  @media (prefers-color-scheme: dark){:root{--md-primary:#B9BFFF;--md-on-primary:#232A8A;--md-primary-container:#3A3FB0;--md-on-primary-container:#E1E0FF;--md-secondary-container:#424556;--md-on-secondary-container:#E2E2F5;--md-tertiary-container:#6B2A73;--md-on-tertiary-container:#FBD8FF;--md-surface:#131219;--md-surface-container:#201F27;--md-surface-container-high:#2B2A33;--md-on-surface:#E4E2EA;--md-on-surface-variant:#C5C6D2;--md-outline:#90919E;--md-outline-variant:#454753}}
+  :root{
+    --md-primary:#505AC8; --md-on-primary:#FFFFFF;
+    --md-primary-container:#E1E0FF; --md-on-primary-container:#1A1B6B;
+    --md-secondary-container:#E2E2F5; --md-on-secondary-container:#171A2E;
+    --md-tertiary-container:#FBD8FF; --md-on-tertiary-container:#3E004F;
+    --md-surface:#FBF8FF; --md-surface-container:#F1EEFA; --md-surface-container-high:#E5E1F2;
+    --md-on-surface:#1A1B22; --md-on-surface-variant:#454753;
+    --md-outline:#757682; --md-outline-variant:#C5C6D2;
+    --md-inverse-surface:#23242E; --md-inverse-on-surface:#E9E7F2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --md-primary:#B9BFFF; --md-on-primary:#232A8A;
+      --md-primary-container:#3A3FB0; --md-on-primary-container:#E1E0FF;
+      --md-secondary-container:#424556; --md-on-secondary-container:#E2E2F5;
+      --md-tertiary-container:#6B2A73; --md-on-tertiary-container:#FBD8FF;
+      --md-surface:#131219; --md-surface-container:#201F27; --md-surface-container-high:#2B2A33;
+      --md-on-surface:#E4E2EA; --md-on-surface-variant:#C5C6D2;
+      --md-outline:#90919E; --md-outline-variant:#454753;
+      --md-inverse-surface:#E4E2EA; --md-inverse-on-surface:#23242E;
+    }
+  }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   body{margin:0;background:var(--md-surface);color:var(--md-on-surface);
     font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;
-    font-size:16px;line-height:24px;font-weight:400;letter-spacing:.15px}
+    font-size:16px;line-height:24px;letter-spacing:.15px}
   .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
   a{color:var(--md-primary)}
-  /* M3 type scale */
-  .display{font-size:clamp(40px,6vw,57px);line-height:1.12;font-weight:400;letter-spacing:-.25px;margin:0}
+  .display{font-size:clamp(38px,5.2vw,56px);line-height:1.12;font-weight:400;letter-spacing:-.25px;margin:0}
   .headline-m{font-size:28px;line-height:36px;font-weight:400;margin:0}
   .headline-s{font-size:24px;line-height:32px;font-weight:400;margin:0}
-  .title-l{font-size:22px;line-height:28px;font-weight:400;margin:0}
   .title-m{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;margin:0}
   .body-l{font-size:16px;line-height:24px;letter-spacing:.5px}
   .body-m{font-size:14px;line-height:20px;letter-spacing:.25px}
   .label-l{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
   .onvar{color:var(--md-on-surface-variant)}
-  /* App bar */
   header.topbar{position:sticky;top:0;z-index:10;background:var(--md-surface);border-bottom:1px solid var(--md-outline-variant)}
-  .topbar-in{display:flex;align-items:center;gap:12px;height:64px}
+  .topbar-in{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
   .topbar-in img{width:36px;height:36px;border-radius:10px}
-  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
   .topbar nav a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
   .topbar nav a:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
-  /* Buttons (M3) */
+  .topbar nav a.btn{color:var(--md-on-primary);padding:0 20px}
+  .topbar nav a.btn:hover{background:var(--md-primary)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 24px;border-radius:9999px;
-    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap}
+    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
   .btn.filled{background:var(--md-primary);color:var(--md-on-primary)}
   .btn.filled:hover{box-shadow:0 1px 2px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.12)}
   .btn.tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-  .btn.outlined{background:transparent;color:var(--md-primary);border:1px solid var(--md-outline)}
   .btn.on-tonal-outlined{background:transparent;color:var(--md-on-primary-container);border:1px solid var(--md-on-primary-container)}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  /* Chips */
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--md-outline-variant);
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid var(--md-outline-variant);
     border-radius:8px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;color:var(--md-on-surface-variant)}
-  .chip svg{width:18px;height:18px;stroke:var(--md-primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  /* Hero: tonal container, left aligned */
+  .chip svg{width:18px;height:18px;stroke:var(--md-primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
   .hero{margin-top:32px}
   .hero-box{background:var(--md-surface-container);border-radius:28px;padding:48px 40px;
-    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-  @media (max-width:900px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
-  .hero-box .eyebrow{color:var(--md-primary)}
+    display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+  @media (max-width:920px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
+  .hero-box .eyebrow-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .hero-box .eyebrow-row .chip{background:var(--md-surface)}
   .hero-box .tag{margin:16px 0 0;max-width:34rem}
   .hero-box .btn-row{margin-top:28px}
-  .hero-box .chips{margin-top:24px}
+  .hero-box .chips{margin-top:28px}
   .hero-shot{margin:0}
   .hero-shot img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--md-outline-variant);
     box-shadow:0 1px 2px rgba(0,0,0,.14),0 8px 24px rgba(0,0,0,.10)}
-  /* Sections */
-  section{padding:80px 0 0}
+  section{padding:88px 0 0}
   .section-head{max-width:44rem;margin-bottom:36px}
   .section-head .body-l{margin:12px 0 0}
-  /* Cards: outlined, medium shape */
+  /* Playground */
+  .playground{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+  @media (max-width:920px){.playground{grid-template-columns:1fr}}
+  .panel{background:var(--md-surface-container);border:1px solid var(--md-outline-variant);border-radius:20px;padding:22px}
+  .panel h3{margin:0 0 4px}
+  .panel .group{margin-top:20px}
+  .panel .group:first-of-type{margin-top:14px}
+  .panel .group-label{display:block;margin-bottom:10px;color:var(--md-on-surface-variant)}
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .preset{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 10px;border-radius:9999px;
+    border:1px solid var(--md-outline);background:transparent;color:var(--md-on-surface-variant);cursor:pointer;font-family:inherit;
+    font-size:13px;font-weight:500;letter-spacing:.1px}
+  .preset .dot{width:12px;height:12px;border-radius:9999px;border:1px solid var(--md-outline-variant);flex:0 0 auto}
+  .preset[aria-pressed="true"]{background:var(--md-secondary-container);color:var(--md-on-secondary-container);border-color:transparent}
+  .color-row{display:flex;align-items:center;gap:12px;padding:7px 0}
+  .color-row label{flex:1;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
+  .color-row .hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:12px;color:var(--md-on-surface-variant);width:64px;text-align:right}
+  input[type="color"]{-webkit-appearance:none;appearance:none;width:44px;height:32px;border:1px solid var(--md-outline-variant);
+    border-radius:10px;padding:0;background:transparent;cursor:pointer;flex:0 0 auto}
+  input[type="color"]::-webkit-color-swatch-wrapper{padding:3px}
+  input[type="color"]::-webkit-color-swatch{border:0;border-radius:7px}
+  input[type="color"]::-moz-color-swatch{border:0;border-radius:7px}
+  .switch-row{display:flex;align-items:center;gap:12px}
+  .switch-row .txt{flex:1}
+  .switch-row .txt span{display:block}
+  .night-switch{position:relative;width:52px;height:32px;border-radius:9999px;border:2px solid var(--md-outline);
+    background:transparent;cursor:pointer;flex:0 0 auto;padding:0}
+  .night-switch::after{content:"";position:absolute;top:50%;left:6px;width:16px;height:16px;border-radius:9999px;
+    background:var(--md-on-surface-variant);transform:translateY(-50%);transition:left .15s ease,background .15s ease,width .15s ease,height .15s ease}
+  .night-switch[aria-checked="true"]{background:var(--md-primary);border-color:var(--md-primary)}
+  .night-switch[aria-checked="true"]::after{left:24px;width:20px;height:20px;background:var(--md-on-primary)}
+  .slider-row{display:flex;align-items:center;gap:12px}
+  .slider-row output{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:12px;color:var(--md-on-surface-variant);width:44px;text-align:right}
+  input[type="range"]{flex:1;accent-color:var(--md-primary);height:32px;cursor:pointer}
+  .panel .reset{margin-top:22px;width:100%}
+  .panel .fine{margin-top:14px}
+  /* Sample page */
+  .stage{border:1px solid var(--md-outline-variant);border-radius:20px;overflow:hidden;background:var(--md-surface)}
+  .stage-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--md-surface-container-high);border-bottom:1px solid var(--md-outline-variant)}
+  .stage-bar .dots{display:flex;gap:6px}
+  .stage-bar .dots span{width:11px;height:11px;border-radius:9999px;display:block}
+  .stage-bar .url{flex:1;min-width:0;background:var(--md-surface);border-radius:9999px;padding:5px 14px;
+    font-size:12.5px;color:var(--md-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stage-bar .saved{font-size:12px;font-weight:500;color:var(--md-primary);white-space:nowrap}
+  .page{position:relative;padding:34px 38px 30px;min-height:430px;
+    --pg-bg:#FFFFFF;--pg-heading:#1A1B22;--pg-text:#454753;--pg-link:#505AC8;--pg-scale:1;
+    background:var(--pg-bg);color:var(--pg-text);font-size:calc(16px * var(--pg-scale));line-height:1.55;
+    transition:background .2s ease,color .2s ease}
+  .page.night{--pg-bg:#241C15;--pg-heading:#F6E7D8;--pg-text:#E5D5C3;--pg-link:#FFC98A}
+  .page .warm{position:absolute;inset:0;background:#FF9A3C;opacity:0;pointer-events:none;mix-blend-mode:multiply;transition:opacity .2s ease}
+  .page.night .warm{opacity:var(--pg-warm,0)}
+  .page .inner{position:relative}
+  .page .kicker{display:inline-block;font-size:.72em;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--pg-link);border:1px solid var(--pg-link);border-radius:9999px;padding:3px 11px;margin-bottom:16px}
+  .page h2{margin:0 0 8px;font-size:1.85em;line-height:1.18;font-weight:500;color:var(--pg-heading)}
+  .page .meta{font-size:.82em;opacity:.75;margin:0 0 18px}
+  .page p{margin:0 0 14px;max-width:42rem}
+  .page a{color:var(--pg-link);text-decoration:underline;text-underline-offset:2px}
+  .page blockquote{margin:20px 0;padding:4px 0 4px 16px;border-left:4px solid var(--pg-link);color:var(--pg-heading);font-size:1.05em}
+  .page .cta{display:inline-flex;align-items:center;height:38px;padding:0 20px;border-radius:9999px;margin-top:6px;
+    background:var(--pg-link);color:var(--pg-bg);font-size:.9em;font-weight:500;text-decoration:none}
+  .page.night .cta{color:#241C15}
+  @media (max-width:640px){.page{padding:26px 22px 24px;min-height:380px}.stage-bar .saved{display:none}}
+  .demo-note{margin-top:12px}
+  /* Cards */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:640px){.cards{grid-template-columns:1fr}}
@@ -76,24 +157,32 @@
   .card .ico svg{width:22px;height:22px;stroke:var(--md-on-secondary-container);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .card h3{margin:2px 0 6px}
   .card p{margin:0}
-  /* Screenshots */
-  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:800px){.shots{grid-template-columns:1fr}}
   .shot{margin:0}
+  .shot:first-child{grid-column:1/-1;width:100%;max-width:880px;justify-self:center}
   .shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--md-outline-variant)}
-  .shot figcaption{margin-top:10px;text-align:left}
-  /* AllTab promo */
-  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px}
+  .shot figcaption{margin-top:10px;text-align:center}
+  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px;text-align:center}
   @media (max-width:640px){.promo{padding:32px 24px}}
-  .promo .body-l{max-width:38rem;margin:12px 0 0}
-  .promo .btn-row{margin-top:24px}
+  .promo .body-l{max-width:38rem;margin:12px auto 0}
+  .promo .btn-row{margin-top:24px;justify-content:center}
   .promo .filled{background:var(--md-primary);color:var(--md-on-primary)}
-  /* Footer */
   footer{margin-top:96px;background:var(--md-surface-container);border-top:1px solid var(--md-outline-variant)}
   .foot-in{padding:32px 0 40px}
-  .foot-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .foot-links a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
-  .foot-links a:hover{background:var(--md-surface-container-high)}
-  @media (max-width:640px){ section{padding-top:56px} footer{margin-top:64px} }
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+  @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+  .foot-brand{display:flex;align-items:center;gap:12px}
+  .foot-brand img{width:36px;height:36px;border-radius:10px}
+  .foot-col h3{margin:0 0 10px}
+  .foot-col a{display:block;padding:4px 0;color:var(--md-on-surface-variant);text-decoration:none}
+  .foot-col a:hover{color:var(--md-primary);text-decoration:underline}
+  .foot-bottom{border-top:1px solid var(--md-outline-variant);margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media (max-width:640px){
+    section{padding-top:56px} footer{margin-top:64px}
+    .topbar nav a.label-l{display:none}
+  }
 </style>
 </head>
 <body>
@@ -103,10 +192,11 @@
     <img src="assets/favicon-32.png" alt="" width="36" height="36">
     <span class="title-m">WebColorChanger</span>
     <nav>
+      <a class="label-l" href="#playground">Playground</a>
       <a class="label-l" href="#features">Features</a>
       <a class="label-l" href="#screenshots">Screenshots</a>
       <a class="label-l" href="#privacy">Privacy</a>
-      <a class="label-l" href="#support">Support</a>
+      <a class="btn filled" href="#playground">Try it live</a>
     </nav>
   </div>
 </header>
@@ -116,20 +206,124 @@
   <div class="hero">
     <div class="hero-box">
       <div>
-        <p class="eyebrow label-l">Per-site colors & night mode</p>
-        <h1 class="display">WebColorChanger</h1>
-        <p class="tag body-l onvar">Change colors per tag, switch on a warm night mode, adjust the font size and save themes for every site.</p>
+        <div class="eyebrow-row">
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6"/><circle cx="12" cy="7.5" r=".6"/><circle cx="15.5" cy="10" r=".6"/></svg>Per-site colors and night mode</span>
+        </div>
+        <h1 class="display">Make any website look the way you want.</h1>
+        <p class="tag body-l onvar">WebColorChanger recolors headings, text, links and backgrounds on each site, adds a warm night mode and a font size control, and remembers it all per domain. No account, nothing leaves your device.</p>
         <div class="btn-row">
-          <a class="btn filled" href="#screenshots">See it in action</a>
+          <a class="btn filled" href="#playground">Try the playground</a>
           <a class="btn tonal" href="#features">Explore features</a>
         </div>
-        <div class="chips"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Per-site themes</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Night mode</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No account</span></div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Per-site themes</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Warm night mode</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No account</span>
+        </div>
       </div>
       <figure class="hero-shot">
-        <img src="assets/01-popup.png" alt="WebColorChanger popup with per-tag colors" width="1280" height="800">
+        <img src="assets/01-popup.png" alt="WebColorChanger popup with per-tag colors, font size and night mode" width="1280" height="800">
       </figure>
     </div>
   </div>
+
+  <section id="playground">
+    <div class="section-head">
+      <h2 class="headline-m">Try it right here</h2>
+      <p class="body-l onvar">This sample page reacts live to the controls, just like a real site does in the extension. Pick a preset or change each color yourself. In Chrome, these choices are saved for that domain only.</p>
+    </div>
+    <div class="playground">
+      <div class="panel" aria-label="Color controls">
+        <h3 class="title-m">example.com</h3>
+        <p class="body-m onvar" style="margin:0">Rules for this site. They never apply anywhere else.</p>
+
+        <div class="group">
+          <span class="group-label label-l">Profiles</span>
+          <div class="presets" role="group" aria-label="Profiles">
+            <button type="button" class="preset" data-preset="default" aria-pressed="true"><span class="dot" style="background:#505AC8"></span>Default</button>
+            <button type="button" class="preset" data-preset="night" aria-pressed="false"><span class="dot" style="background:#241C15"></span>Night warm</button>
+            <button type="button" class="preset" data-preset="ocean" aria-pressed="false"><span class="dot" style="background:#0B57D0"></span>Ocean reader</button>
+            <button type="button" class="preset" data-preset="contrast" aria-pressed="false"><span class="dot" style="background:#111111"></span>High contrast</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <span class="group-label label-l">Colors by tag</span>
+          <div class="color-row">
+            <label for="cHeading">Headings</label>
+            <span class="hex" data-hex="heading">#1A1B22</span>
+            <input type="color" id="cHeading" data-var="heading" value="#1a1b22">
+          </div>
+          <div class="color-row">
+            <label for="cText">Paragraph text</label>
+            <span class="hex" data-hex="text">#454753</span>
+            <input type="color" id="cText" data-var="text" value="#454753">
+          </div>
+          <div class="color-row">
+            <label for="cLink">Links</label>
+            <span class="hex" data-hex="link">#505AC8</span>
+            <input type="color" id="cLink" data-var="link" value="#505ac8">
+          </div>
+          <div class="color-row">
+            <label for="cBg">Page background</label>
+            <span class="hex" data-hex="bg">#FFFFFF</span>
+            <input type="color" id="cBg" data-var="bg" value="#ffffff">
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="switch-row">
+            <div class="txt">
+              <span class="label-l">Night mode</span>
+              <span class="body-m onvar">Warm dark tint for this site</span>
+            </div>
+            <button type="button" class="night-switch" id="nightSwitch" role="switch" aria-checked="false" aria-label="Night mode"></button>
+          </div>
+          <div class="slider-row" style="margin-top:8px">
+            <label class="body-m onvar" for="warmRange">Warmth</label>
+            <input type="range" id="warmRange" min="0" max="45" value="22">
+            <output id="warmOut" for="warmRange">22%</output>
+          </div>
+        </div>
+
+        <div class="group">
+          <span class="group-label label-l">Font size</span>
+          <div class="slider-row">
+            <label class="body-m onvar" for="fontRange">Text</label>
+            <input type="range" id="fontRange" min="85" max="140" value="100">
+            <output id="fontOut" for="fontRange">100%</output>
+          </div>
+        </div>
+
+        <button type="button" class="btn tonal reset" id="resetBtn">Reset to default</button>
+        <p class="body-m onvar fine">In the extension each profile is saved per domain, and a site theme always wins over the global night tint. You can also export everything as JSON.</p>
+      </div>
+
+      <div>
+        <div class="stage">
+          <div class="stage-bar">
+            <span class="dots" aria-hidden="true"><span style="background:#E57373"></span><span style="background:#FFB74D"></span><span style="background:#81C784"></span></span>
+            <span class="url">example.com/article</span>
+            <span class="saved" id="savedNote">Theme saved for example.com</span>
+          </div>
+          <div class="page" id="page">
+            <div class="warm" aria-hidden="true"></div>
+            <div class="inner">
+              <span class="kicker">Sample article</span>
+              <h2>A page that finally looks yours</h2>
+              <p class="meta">By the WebColorChanger playground · 3 min read</p>
+              <p>Some sites come with tiny text, loud colors or a background that hurts at night. WebColorChanger lets you fix that in seconds, and it remembers your fix for that domain every time you come back.</p>
+              <p>Change the heading color on the left and watch this title follow. Pick a link color and the <a href="#playground">links</a> in the text change with it. Turn on night mode if you prefer a warm dark page for reading in bed.</p>
+              <blockquote>Per site, per tag, exactly your style. And nothing is sent anywhere.</blockquote>
+              <p>Profiles make it easy to switch between versions of the same page, for example a calm reading look by day and a warm night look after dark.</p>
+              <a class="cta" href="#features">See the full feature list</a>
+            </div>
+          </div>
+        </div>
+        <p class="body-m onvar demo-note">Sample page built for this demo only. Article text is fictional, and no changes are saved here. The extension saves your rules per domain in your browser.</p>
+      </div>
+    </div>
+  </section>
 
   <section id="features">
     <div class="section-head">
@@ -140,43 +334,43 @@
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6"/><circle cx="12" cy="7.5" r=".6"/><circle cx="15.5" cy="10" r=".6"/></svg></div>
         <div>
-          <h3>Colors by tag</h3>
-          <p>Different colors for paragraphs, links, backgrounds and more — remembered per site.</p>
+          <h3 class="title-m">Colors by tag</h3>
+          <p class="body-m onvar">Different colors for headings, paragraphs, links and backgrounds, remembered per site.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div>
-          <h3>Pick any element</h3>
-          <p>Alt+P pick mode restyles a single element precisely, with a selector you can reuse.</p>
+          <h3 class="title-m">Pick any element</h3>
+          <p class="body-m onvar">Alt+P picker mode, or right-click, restyles a single element precisely, with a selector you can reuse.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13A8 8 0 1111 4a6.5 6.5 0 009 9z"/></svg></div>
         <div>
-          <h3>Night mode, your way</h3>
-          <p>Warm night tint for this site only, or everywhere at once — your per-site theme always wins.</p>
+          <h3 class="title-m">Night mode, your way</h3>
+          <p class="body-m onvar">Warm night tint for this site only, or everywhere at once. Your per-site theme always wins.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg></div>
         <div>
-          <h3>Font size control</h3>
-          <p>Scale text up or down on any page, from slightly bigger to maximum.</p>
+          <h3 class="title-m">Font size control</h3>
+          <p class="body-m onvar">Scale text up or down on any page, from slightly bigger to maximum.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
         <div>
-          <h3>Profiles & themes</h3>
-          <p>Save how a page looks now and switch between versions, with built-in appearance themes.</p>
+          <h3 class="title-m">Profiles and themes</h3>
+          <p class="body-m onvar">Save how a page looks now and switch between versions, with built-in panel themes and JSON import and export.</p>
         </div>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <div>
-          <h3>Honest & local</h3>
-          <p>Works on http/https pages, needs no host permissions, and your rules never leave your device.</p>
+          <h3 class="title-m">Honest and local</h3>
+          <p class="body-m onvar">Works on http and https pages, needs no host permissions, and your rules never leave your device.</p>
         </div>
       </div>
     </div>
@@ -185,20 +379,20 @@
   <section id="screenshots">
     <div class="section-head">
       <h2 class="headline-m">Screenshots</h2>
-      <p class="body-l onvar">Popup, night mode and settings.</p>
+      <p class="body-l onvar">Popup, warm night mode on a real page, and settings with saved sites.</p>
     </div>
     <div class="shots">
       <figure class="shot">
         <img src="assets/01-popup.png" alt="WebColorChanger popup with per-tag colors" width="1280" height="800" loading="lazy">
-        <figcaption>Popup — colors by tag, font size and rules</figcaption>
+        <figcaption class="label-l onvar">Popup: colors by tag, font size and rules</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/02-night-mode.png" alt="WebColorChanger night mode applied to a page" width="1280" height="800" loading="lazy">
-        <figcaption>Night mode — warm tint on any site</figcaption>
+        <img src="assets/02-night-mode.png" alt="WebColorChanger warm night mode applied to a documentation page" width="1280" height="800" loading="lazy">
+        <figcaption class="label-l onvar">Night mode: warm tint on any site</figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/03-settings.png" alt="WebColorChanger settings with saved sites and backups" width="1280" height="800" loading="lazy">
-        <figcaption>Settings — saved sites, themes and backups</figcaption>
+        <figcaption class="label-l onvar">Settings: saved sites, themes and backups</figcaption>
       </figure>
     </div>
   </section>
@@ -213,10 +407,11 @@
   <section>
     <div class="promo">
       <h2 class="headline-s">More from AllTab</h2>
-      <p class="body-l"><strong>AllTab</strong> is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
+      <p class="body-l">AllTab is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
       <div class="btn-row">
         <a class="btn filled" href="https://alltab.pages.dev/">Visit the AllTab website</a>
         <a class="btn on-tonal-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+        <a class="btn on-tonal-outlined" href="https://alltab.pages.dev/donate.html">♥ Donate to AllTab</a>
       </div>
     </div>
   </section>
@@ -225,15 +420,141 @@
 
 <footer id="support">
   <div class="wrap foot-in">
-    <div class="foot-links">
-      <a class="label-l" href="https://alltabteam.github.io/extensions-privacy/#webcolorchanger">Privacy policy</a>
-      <a class="label-l" href="https://github.com/alltabteam/webcolorchanger/issues">Support</a>
-      <a class="label-l" href="https://github.com/alltabteam/webcolorchanger">Source repository</a>
-      <a class="label-l" href="https://alltab.pages.dev/">AllTab</a>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="assets/favicon-32.png" alt="" width="36" height="36">
+          <span class="title-m">WebColorChanger</span>
+        </div>
+        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem">Per-site colors, warm night mode and font control for every website.</p>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Explore</h3>
+        <a class="body-m" href="#playground">Playground</a>
+        <a class="body-m" href="#features">Features</a>
+        <a class="body-m" href="#screenshots">Screenshots</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">AllTab</h3>
+        <a class="body-m" href="https://alltab.pages.dev/">AllTab website</a>
+        <a class="body-m" href="https://alltab.pages.dev/donate.html">Donate to AllTab</a>
+        <a class="body-m" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/">All extensions</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Support</h3>
+        <a class="body-m" href="https://alltab.pages.dev/">Contact AllTab</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/#webcolorchanger">Privacy policy</a>
+      </div>
     </div>
-    <p class="body-m onvar">WebColorChanger by AllTab · This page loads no trackers and no third-party resources.</p>
+    <div class="foot-bottom">
+      <span class="body-m onvar">© 2026 AllTab</span>
+      <span class="body-m onvar">No trackers · No third-party resources</span>
+    </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var page = document.getElementById('page');
+  var saved = document.getElementById('savedNote');
+  var nightBtn = document.getElementById('nightSwitch');
+  var warmRange = document.getElementById('warmRange');
+  var warmOut = document.getElementById('warmOut');
+  var fontRange = document.getElementById('fontRange');
+  var fontOut = document.getElementById('fontOut');
+  var presets = {
+    default:  { heading:'#1a1b22', text:'#454753', link:'#505ac8', bg:'#ffffff', night:false, warm:22, font:100 },
+    night:    { heading:'#f6e7d8', text:'#e5d5c3', link:'#ffc98a', bg:'#241c15', night:true,  warm:30, font:105 },
+    ocean:    { heading:'#0b3d4a', text:'#24434e', link:'#0b57d0', bg:'#eef4f8', night:false, warm:8,  font:112 },
+    contrast: { heading:'#000000', text:'#111111', link:'#0000cc', bg:'#ffffff', night:false, warm:0,  font:118 }
+  };
+  var savedTimer = null;
+  function flashSaved() {
+    if (!saved) return;
+    saved.textContent = 'Saved for example.com';
+    saved.style.opacity = '1';
+    if (savedTimer) clearTimeout(savedTimer);
+    savedTimer = setTimeout(function () { saved.style.opacity = '.55'; }, 1200);
+  }
+  function setPresetPressed(name) {
+    document.querySelectorAll('.preset').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-preset') === name ? 'true' : 'false');
+    });
+  }
+  function clearPresets() {
+    document.querySelectorAll('.preset').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  }
+  function apply(state, markPreset) {
+    Object.keys(state).forEach(function (key) {
+      if (key === 'night' || key === 'warm' || key === 'font') return;
+      var input = document.querySelector('input[data-var="' + key + '"]');
+      if (input) input.value = state[key];
+      var hex = document.querySelector('[data-hex="' + key + '"]');
+      if (hex) hex.textContent = state[key].toUpperCase();
+      page.style.setProperty('--pg-' + key, state[key]);
+    });
+    if (typeof state.night === 'boolean') {
+      page.classList.toggle('night', state.night);
+      nightBtn.setAttribute('aria-checked', state.night ? 'true' : 'false');
+    }
+    if (typeof state.warm === 'number') {
+      warmRange.value = state.warm;
+      warmOut.textContent = state.warm + '%';
+      page.style.setProperty('--pg-warm', String(state.warm / 100));
+    }
+    if (typeof state.font === 'number') {
+      fontRange.value = state.font;
+      fontOut.textContent = state.font + '%';
+      page.style.setProperty('--pg-scale', String(state.font / 100));
+    }
+    if (markPreset) setPresetPressed(markPreset);
+  }
+  document.querySelectorAll('input[data-var]').forEach(function (input) {
+    input.addEventListener('input', function () {
+      var key = input.getAttribute('data-var');
+      page.style.setProperty('--pg-' + key, input.value);
+      var hex = document.querySelector('[data-hex="' + key + '"]');
+      if (hex) hex.textContent = input.value.toUpperCase();
+      clearPresets();
+      flashSaved();
+    });
+  });
+  nightBtn.addEventListener('click', function () {
+    var on = nightBtn.getAttribute('aria-checked') !== 'true';
+    var keepFont = Number(fontRange.value);
+    var keepWarm = Number(warmRange.value);
+    if (on) {
+      apply({ heading: presets.night.heading, text: presets.night.text, link: presets.night.link, bg: presets.night.bg, night: true, warm: Math.max(keepWarm, 22), font: keepFont }, null);
+      setPresetPressed('night');
+    } else {
+      apply({ heading: presets.default.heading, text: presets.default.text, link: presets.default.link, bg: presets.default.bg, night: false, warm: keepWarm, font: keepFont }, null);
+      clearPresets();
+    }
+    flashSaved();
+  });
+  warmRange.addEventListener('input', function () {
+    warmOut.textContent = warmRange.value + '%';
+    page.style.setProperty('--pg-warm', String(Number(warmRange.value) / 100));
+    clearPresets(); flashSaved();
+  });
+  fontRange.addEventListener('input', function () {
+    fontOut.textContent = fontRange.value + '%';
+    page.style.setProperty('--pg-scale', String(Number(fontRange.value) / 100));
+    clearPresets(); flashSaved();
+  });
+  document.querySelectorAll('.preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var name = btn.getAttribute('data-preset');
+      if (presets[name]) { apply(presets[name], name); flashSaved(); }
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    apply(presets.default, 'default'); flashSaved();
+  });
+  apply(presets.default, 'default');
+})();
+</script>
 
 </body>
 </html>
