@@ -132,7 +132,7 @@
     background:var(--pg-bg);color:var(--pg-text);font-size:calc(16px * var(--pg-scale));line-height:1.55;
     transition:background .2s ease,color .2s ease}
   .page.night{--pg-bg:#241C15;--pg-heading:#F6E7D8;--pg-text:#E5D5C3;--pg-link:#FFC98A}
-  .page .warm{position:absolute;inset:0;background:#FF9A3C;opacity:0;pointer-events:none;mix-blend-mode:multiply;transition:opacity .2s ease}
+  .page .warm{position:absolute;inset:0;background:#FF9A3C;opacity:0;pointer-events:none;transition:opacity .2s ease}
   .page.night .warm{opacity:var(--pg-warm,0)}
   .page .inner{position:relative}
   .page .kicker{display:inline-block;font-size:.72em;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
@@ -585,9 +585,17 @@
     flashSaved();
   });
   warmRange.addEventListener('input', function () {
-    warmOut.textContent = warmRange.value + '%';
-    page.style.setProperty('--pg-warm', String(Number(warmRange.value) / 100));
-    clearPresets(); flashSaved();
+    var warmVal = Number(warmRange.value);
+    if (!page.classList.contains('night')) {
+      /* Moving warmth without night mode did nothing visible, so switch the sample to the warm night palette first. */
+      apply({ heading: presets.night.heading, text: presets.night.text, link: presets.night.link, bg: presets.night.bg, night: true, warm: warmVal, font: Number(fontRange.value) }, null);
+      setPresetPressed('night');
+    } else {
+      warmOut.textContent = warmVal + '%';
+      page.style.setProperty('--pg-warm', String(warmVal / 100));
+      clearPresets();
+    }
+    flashSaved();
   });
   fontRange.addEventListener('input', function () {
     fontOut.textContent = fontRange.value + '%';
