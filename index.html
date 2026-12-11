@@ -235,6 +235,14 @@
   ]
 }
 </script>
+
+  .zoomable{cursor:zoom-in}
+  .lb{position:fixed;inset:0;z-index:60;background:rgba(8,10,14,.88);display:none;align-items:center;justify-content:center;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-width:94vw;max-height:88vh;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+  .lb .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:9999px;border:1px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+  .lb .lb-close:hover{background:rgba(255,255,255,.25)}
 </head>
 <body>
 
@@ -273,7 +281,7 @@
         </div>
       </div>
       <figure class="hero-shot">
-        <img src="assets/01-popup.png" alt="WebColorChanger popup with per-tag colors, font size and night mode" width="1280" height="800">
+        <img class="zoomable" title="Click to enlarge" src="assets/01-popup.png" alt="WebColorChanger popup with per-tag colors, font size and night mode" width="1280" height="800">
       </figure>
     </div>
   </div>
@@ -434,15 +442,15 @@
     </div>
     <div class="shots">
       <figure class="shot">
-        <img src="assets/01-popup.png" alt="WebColorChanger popup with per-tag colors" width="1280" height="800" loading="lazy">
+        <img class="zoomable" title="Click to enlarge" src="assets/01-popup.png" alt="WebColorChanger popup with per-tag colors" width="1280" height="800" loading="lazy">
         <figcaption class="label-l onvar">Popup: colors by tag, font size and rules</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/02-night-mode.png" alt="WebColorChanger warm night mode applied to a documentation page" width="1280" height="800" loading="lazy">
+        <img class="zoomable" title="Click to enlarge" src="assets/02-night-mode.png" alt="WebColorChanger warm night mode applied to a documentation page" width="1280" height="800" loading="lazy">
         <figcaption class="label-l onvar">Night mode: warm tint on any site</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/03-settings.png" alt="WebColorChanger settings with saved sites and backups" width="1280" height="800" loading="lazy">
+        <img class="zoomable" title="Click to enlarge" src="assets/03-settings.png" alt="WebColorChanger settings with saved sites and backups" width="1280" height="800" loading="lazy">
         <figcaption class="label-l onvar">Settings: saved sites, themes and backups</figcaption>
       </figure>
     </div>
@@ -615,5 +623,43 @@
 })();
 </script>
 
+
+<script>
+(function(){
+  var lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-label', 'Enlarged screenshot');
+  lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close">&times;</button><img alt="">';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img');
+  var lbClose = lb.querySelector('.lb-close');
+  var lastFocus = null;
+  function openLb(src, alt){
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lb.classList.add('open');
+    lbClose.focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    lbImg.src = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+  document.querySelectorAll('.zoomable').forEach(function(img){
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt || 'Screenshot') + ' Click to enlarge.');
+    img.addEventListener('click', function(){ openLb(img.dataset.full || img.src, img.alt); });
+    img.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img.dataset.full || img.src, img.alt); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
