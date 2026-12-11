@@ -183,6 +183,14 @@
     section{padding-top:56px} footer{margin-top:64px}
     .topbar nav a.label-l{display:none}
   }
+
+  .zoomable{cursor:zoom-in}
+  .lb{position:fixed;inset:0;z-index:60;background:rgba(8,10,14,.88);display:none;align-items:center;justify-content:center;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-width:94vw;max-height:88vh;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+  .lb .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:9999px;border:1px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+  .lb .lb-close:hover{background:rgba(255,255,255,.25)}
 </style>
 <link rel="canonical" href="https://alltabteam.github.io/webcolorchanger/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -236,13 +244,6 @@
 }
 </script>
 
-  .zoomable{cursor:zoom-in}
-  .lb{position:fixed;inset:0;z-index:60;background:rgba(8,10,14,.88);display:none;align-items:center;justify-content:center;padding:24px}
-  .lb.open{display:flex}
-  .lb img{max-width:94vw;max-height:88vh;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
-  .lb .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:9999px;border:1px solid rgba(255,255,255,.4);
-    background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
-  .lb .lb-close:hover{background:rgba(255,255,255,.25)}
 </head>
 <body>
 
